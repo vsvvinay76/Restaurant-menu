@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invas Multicuisine Restaurant | Menu</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fcf9f2;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px; 
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+        header h1 { margin: 0; font-size: 2.5rem; letter-spacing: 2px; }
+        header p { font-style: italic; color: #e67e22; }
+        main { max-width: 800px; margin: 2rem auto; padding: 0 1.5rem; }
+        section { margin-bottom: 3rem; }
+        h2 { border-bottom: 2px solid #e67e22; padding-bottom: 0.5rem; color: #2c3e50; text-transform: uppercase; }
+        .menu-item {
+            margin-bottom: 2.5rem; background-color: white; padding: 1.5rem;
+            border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+            display: flex; flex-direction: column;
+        }
+        .item-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px dotted #ccc; margin-bottom: 0.5rem; }
+        .item-name { font-weight: bold; font-size: 1.2rem; margin: 0; background-color: white; padding-right: 10px; }
+        .item-price { font-weight: bold; color: #e67e22; background-color: white; padding-left: 10px; }
+        .item-desc { margin: 0 0 1rem 0; color: #666; font-size: 0.95rem; }
+        .item-image { width: 100%; height: 200px; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; background-color: #eee; }
+        
+        .order-btn {
+            background-color: #e67e22; color: white; padding: 0.8rem 1.2rem;
+            border: none; border-radius: 4px; cursor: pointer; font-weight: bold;
+            text-transform: uppercase; font-size: 0.9rem; transition: 0.3s; 
+            width: 100%; box-sizing: border-box;
+        }
+        .order-btn:hover { background-color: #d35400; }
+        
+        #floating-cart {
+            display: none; 
+            position: fixed; bottom: 20px; right: 20px;
+            background-color: #27ae60; color: white;
+            padding: 1rem 2rem; border-radius: 50px; text-decoration: none;
+            font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.3s; z-index: 1000;
+        }
+        #floating-cart:hover { background-color: #219150; transform: scale(1.05); }
+
+        footer { text-align: center; padding: 2rem; background-color: #2c3e50; color: white; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Invas Multicuisine Restaurant</h1>
+        <p>Locally sourced, crafted with love.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Starters</h2>
+            <article class="menu-item">
+                <div class="item-header">
+                    <h3 class="item-name">Crispy Calamari</h3>
+                    <span class="item-price">₹250.00</span>
+                </div>
+                <p class="item-desc">Served with house-made marinara and a lemon wedge.</p>
+                <img src="fried-calamari-67.jpg" alt="Crispy Calamari" class="item-image">
+                <button class="order-btn" onclick="addToCart(this, 'Crispy Calamari', 250.00)">Add to Order</button>
+            </article>
+
+            <article class="menu-item">
+                <div class="item-header">
+                    <h3 class="item-name">Garlic Bruschetta</h3>
+                    <span class="item-price">₹439.00</span>
+                </div>
+                <p class="item-desc">Toasted artisan bread topped with fresh tomatoes, basil, and balsamic glaze.</p>
+                <img src="Bruschetta-9.jpg" alt="Garlic Bruschetta" class="item-image">
+                <button class="order-btn" onclick="addToCart(this, 'Garlic Bruschetta', 439.00)">Add to Order</button>
+            </article>
+
+            <article class="menu-item">
+                <div class="item-header">
+                    <h3 class="item-name">Chicken 65</h3>
+                    <span class="item-price">₹467.00</span>
+                </div>
+                <p class="item-desc">Spicy deep-fried chicken dish from South India.</p>
+                <img src="download.jfif" alt="Chicken 65" class="item-image">
+                <button class="order-btn" onclick="addToCart(this, 'Chicken 65', 467.00)">Add to Order</button>
+            </article>
+        </section>
+
+        <section>
+            <h2>Main Courses</h2>
+            <article class="menu-item">
+                <div class="item-header">
+                    <h3 class="item-name">Herb-Roasted Chicken</h3>
+                    <span class="item-price">₹782.00</span>
+                </div>
+                <p class="item-desc">Half chicken roasted with rosemary and thyme</p>
+                <img src="ij.jfif" alt="Herb-Roasted Chicken" class="item-image">
+                <button class="order-btn" onclick="addToCart(this, 'Herb-Roasted Chicken', 782.00)">Add to Order</button>
+            </article>
+        </section>
+    </main>
+
+    <a href="back.html" id="floating-cart">🛒 Go to Cart (0)</a>
+
+    <footer>
+        <p>Kompally opposite to zudio, Hyderabad | Open Daily: 11:30 AM - 10:30 PM</p>
+    </footer>
+
+    <script>
+        let myCart = JSON.parse(localStorage.getItem('invasCart')) || [];
+
+        function addToCart(buttonElement, itemName, itemPrice) {
+            myCart.push({ name: itemName, price: itemPrice });
+            localStorage.setItem('invasCart', JSON.stringify(myCart));
+
+            buttonElement.innerHTML = "+ ADDED";
+            buttonElement.style.backgroundColor = "#27ae60"; 
+            
+            updateCartButton();
+        }
+
+        function updateCartButton() {
+            const cartBtn = document.getElementById('floating-cart');
+            if (myCart.length > 0) {
+                cartBtn.style.display = "block";
+                cartBtn.innerHTML = `🛒 Go to Cart (${myCart.length})`;
+            }
+        }
+
+        window.onload = updateCartButton;
+    </script>
+
+</body>
+</html>

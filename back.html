@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Invas Multicuisine</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #fcf9f2; color: #333; margin: 0; }
+        header { background-color: #2c3e50; color: white; text-align: center; padding: 2rem 1rem; }
+        main { max-width: 600px; margin: 3rem auto; padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        h2 { color: #e67e22; border-bottom: 2px solid #e67e22; padding-bottom: 0.5rem; margin-top: 0; display: flex; justify-content: space-between; align-items: center;}
+        
+        /* Cart Summary Styling */
+        .cart-summary { background-color: #f9f9f9; padding: 1rem; border-radius: 4px; margin-bottom: 2rem; border: 1px solid #ddd; }
+        .cart-item { display: flex; justify-content: space-between; margin-bottom: 0.5rem; border-bottom: 1px dashed #ccc; padding-bottom: 0.5rem;}
+        .cart-total-row { display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-top: 1rem; color: #2c3e50; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input[type="text"], textarea { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        
+        .btn { background-color: #e67e22; color: white; padding: 1rem; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; text-transform: uppercase; font-size: 1rem; margin-top: 1rem; }
+        .btn:hover { background-color: #d35400; }
+        
+        /* Clear Cart Button Styling */
+        .btn-clear { background-color: #e74c3c; color: white; padding: 0.4rem 0.8rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+        .btn-clear:hover { background-color: #c0392b; }
+
+        #confirmation-screen { display: none; text-align: center; padding: 2rem 0; }
+        #confirmation-screen h2 { border: none; color: #27ae60; font-size: 2rem; justify-content: center;}
+        .back-link { display: inline-block; margin-top: 2rem; color: #2c3e50; text-decoration: underline; font-weight: bold;}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Secure Checkout</h1>
+    </header>
+
+    <main>
+        <div id="checkout-form">
+            <h2>
+                Your Order Summary
+                <button class="btn-clear" onclick="clearCart()">🗑️ Empty Cart</button>
+            </h2>
+            
+            <div class="cart-summary" id="cart-display">
+                Loading your cart...
+            </div>
+
+            <h2>Delivery Details</h2>
+            <form onsubmit="confirmOrder(event)">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label for="address">Delivery Address</label>
+                    <textarea id="address" rows="3" required placeholder="Enter your full address"></textarea>
+                </div>
+
+                <h2>Payment Method</h2>
+                <div class="form-group payment-options">
+                    <div><input type="radio" id="upi" name="payment" value="upi" required> <label for="upi">UPI / QR Code</label></div>
+                    <div><input type="radio" id="card" name="payment" value="card"> <label for="card">Credit / Debit Card</label></div>
+                    <div><input type="radio" id="cod" name="payment" value="cod"> <label for="cod">Cash on Delivery</label></div>
+                </div>
+
+                <button type="submit" class="btn">Place Order</button>
+            </form>
+            <div style="text-align: center; margin-top: 1rem;">
+                <a href="index.html" class="back-link">← Add more items</a>
+            </div>
+        </div>
+
+        <div id="confirmation-screen">
+            <h2>🎉 Your Order is Confirmed!</h2>
+            <p>Thank you for choosing Invas Multicuisine Restaurant.</p>
+            <p>Your dummy order has been successfully placed and is being prepared!</p>
+            <a href="index.html" class="back-link" onclick="clearCart()">← Return to Menu</a>
+        </div>
+    </main>
+
+    <script>
+        window.onload = function() {
+            let myCart = JSON.parse(localStorage.getItem('invasCart')) || [];
+            let displayDiv = document.getElementById('cart-display');
+            
+            if (myCart.length === 0) {
+                displayDiv.innerHTML = "<p>Your cart is empty! Go back and add some delicious food.</p>";
+                return;
+            }
+
+            let htmlString = "";
+            let totalPrice = 0;
+
+            for (let i = 0; i < myCart.length; i++) {
+                htmlString += `<div class="cart-item">
+                                 <span>${myCart[i].name}</span>
+                                 <span>₹${myCart[i].price.toFixed(2)}</span>
+                               </div>`;
+                totalPrice += myCart[i].price;
+            }
+
+            htmlString += `<div class="cart-total-row">
+                             <span>TOTAL:</span>
+                             <span>₹${totalPrice.toFixed(2)}</span>
+                           </div>`;
+
+            displayDiv.innerHTML = htmlString;
+        };
+
+        function clearCart() {
+            // Deletes the cart from memory and refreshes the page
+            localStorage.removeItem('invasCart');
+            location.reload(); 
+        }
+
+        function confirmOrder(event) {
+            event.preventDefault(); 
+            document.getElementById('checkout-form').style.display = 'none';
+            document.getElementById('confirmation-screen').style.display = 'block';
+            
+            // Clear the cart so it's empty next time they visit
+            localStorage.removeItem('invasCart');
+        }
+    </script>
+
+</body>
+</html>
